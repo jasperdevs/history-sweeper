@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History Sweeper</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <img src="icons/logo.svg" alt="" width="32" height="32">
+  <h1>History Sweeper</h1>
+  <span id="who" hidden></span>
+  <button id="hide" class="round" title="Hide. Anything running keeps going." aria-label="Hide"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+</header>
+
+<section id="start">
+  <img src="icons/logo.svg" alt="" width="72" height="72">
+  <h2>Clean up your Reddit history</h2>
+  <p>Find your old posts and comments, pick what you don't want, and delete it all at once.</p>
+  <button id="scan" class="brand big">Agree and find my history</button>
+  <p class="fine">This reads your Reddit username, posts and comments using your current login, so you can choose what to delete. It only ever talks to Reddit.</p>
+  <p id="startMsg" role="status"></p>
+  <div id="help" hidden>
+    <div class="row"><button id="login">Log in</button><button id="old">Try old Reddit</button></div>
+    <p>Already logged in? Try old Reddit, or turn off any ad blocker for reddit.com.</p>
+  </div>
+</section>
+
+<main id="work" hidden>
+  <nav id="tabs" aria-label="Show">
+    <button data-type="all" aria-pressed="true">All <b></b></button>
+    <button data-type="comment" aria-pressed="false">Comments <b></b></button>
+    <button data-type="post" aria-pressed="false">Posts <b></b></button>
+    <span id="note" role="status"></span>
+    <button id="again">Scan again</button>
+  </nav>
+
+  <aside>
+    <section class="card">
+      <h3>Communities <button id="subClear" class="link" hidden>Show all</button></h3>
+      <input id="subFind" type="search" placeholder="Find a community" aria-label="Find a community">
+      <div id="subs"></div>
+    </section>
+    <section class="card">
+      <h3>Filters <button id="reset" class="link" hidden>Clear</button></h3>
+      <label>Before <input id="before" type="date"></label>
+      <label>Score below <input id="below" type="number" placeholder="Any"></label>
+    </section>
+    <section class="card" id="more">
+      <h3>Missing older ones?</h3>
+      <p>Reddit only shows apps about your last 1,000. <a href="https://www.reddit.com/settings/data-request" target="_blank" rel="noreferrer">Request your data</a>, unzip it, then add comments.csv and posts.csv.</p>
+      <label class="button">Add files<input id="csv" type="file" accept=".csv" multiple></label>
+      <p id="csvMsg" role="status"></p>
+    </section>
+  </aside>
+
+  <div id="right">
+    <div id="tools">
+      <label class="tick"><input id="allRows" type="checkbox"> <span id="count"></span></label>
+      <input id="word" type="search" placeholder="Search your history" aria-label="Search your history">
+      <select id="sort" aria-label="Sort">
+        <option value="new">New</option><option value="old">Old</option>
+        <option value="high">Top</option><option value="low">Lowest score</option>
+      </select>
+    </div>
+    <ul id="list"></ul>
+    <div id="end"></div>
+  </div>
+</main>
+
+<footer id="bar" hidden>
+  <b id="barText"></b>
+  <button id="backup">Save a copy</button>
+  <button id="delete" class="danger"></button>
+</footer>
+
+<dialog id="confirm" aria-labelledby="cTitle">
+  <form method="dialog">
+    <h2 id="cTitle"></h2>
+    <p id="cText"></p>
+    <label class="tick"><input id="over" type="checkbox"> <span>Erase the text first<small>Replaces each one with a dot, then deletes it. Takes twice as long.</small></span></label>
+    <input id="typed" autocomplete="off" spellcheck="false" placeholder="Type DELETE to confirm" aria-label="Type DELETE to confirm">
+    <div class="row end"><button type="button" id="cancel">Cancel</button><button id="go" value="yes" class="danger" disabled>Delete forever</button></div>
+  </form>
+</dialog>
+
+<dialog id="run" aria-labelledby="rTitle">
+  <h2 id="rTitle"></h2>
+  <progress id="rBar" aria-label="Progress" value="0" max="1"></progress>
+  <p id="rText"></p>
+  <p id="rLeft" role="status"></p>
+  <div class="row end"><button id="pause">Pause</button><button id="stop">Stop</button><button id="done" class="brand" hidden>Done</button></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

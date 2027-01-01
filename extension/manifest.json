@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "History Sweeper for Reddit",
+  "version": "2.0.0",
+  "description": "Find and bulk delete your own Reddit posts and comments. Filter by community, type, date or score. Free, private, no daily limit.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://old.reddit.com/*",
+    "https://www.reddit.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open History Sweeper"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "app.html"
+      ],
+      "matches": [
+        "https://www.reddit.com/*",
+        "https://old.reddit.com/*"
+      ]
+    }
+  ]
+}
